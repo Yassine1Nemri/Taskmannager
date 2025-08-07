@@ -1,0 +1,174 @@
+{
+  "info": {
+    "name": "Task Management API",
+    "description": "Collection pour tester l'API de gestion de tâches",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Tâches",
+      "item": [
+        {
+          "name": "Récupérer toutes les tâches",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tasks",
+              "host": ["{{baseUrl}}"],
+              "path": ["tasks"]
+            }
+          }
+        },
+        {
+          "name": "Récupérer une tâche par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tasks/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["tasks", "1"]
+            }
+          }
+        },
+        {
+          "name": "Créer une nouvelle tâche",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Nouvelle tâche\",\n  \"description\": \"Description de la nouvelle tâche\",\n  \"status\": \"PENDING\",\n  \"dueDate\": \"2024-01-30\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tasks",
+              "host": ["{{baseUrl}}"],
+              "path": ["tasks"]
+            }
+          }
+        },
+        {
+          "name": "Mettre à jour une tâche",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Tâche modifiée\",\n  \"description\": \"Description modifiée\",\n  \"status\": \"IN_PROGRESS\",\n  \"dueDate\": \"2024-02-15\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tasks/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["tasks", "1"]
+            }
+          }
+        },
+        {
+          "name": "Supprimer une tâche",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tasks/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["tasks", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Recherche et Filtrage",
+      "item": [
+        {
+          "name": "Tâches par statut",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tasks/status/PENDING",
+              "host": ["{{baseUrl}}"],
+              "path": ["tasks", "status", "PENDING"]
+            }
+          }
+        },
+        {
+          "name": "Tâches par date d'échéance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tasks/due-date/2024-01-20",
+              "host": ["{{baseUrl}}"],
+              "path": ["tasks", "due-date", "2024-01-20"]
+            }
+          }
+        },
+        {
+          "name": "Recherche avancée",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tasks/search?status=PENDING&keyword=Spring",
+              "host": ["{{baseUrl}}"],
+              "path": ["tasks", "search"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "PENDING"
+                },
+                {
+                  "key": "keyword",
+                  "value": "Spring"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Recherche par mot-clé",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tasks/keyword/React",
+              "host": ["{{baseUrl}}"],
+              "path": ["tasks", "keyword", "React"]
+            }
+          }
+        },
+        {
+          "name": "Tous les statuts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tasks/statuses",
+              "host": ["{{baseUrl}}"],
+              "path": ["tasks", "statuses"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+} 
